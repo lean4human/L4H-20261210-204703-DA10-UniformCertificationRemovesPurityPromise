@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204703-DA10-UniformCertificationRemovesPurityPromise",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N$ be a positive integer and $v\\in(\\mathbb{C}^2)^{\\otimes N}$ a unit vector. Suppose the probabilities of all labelled outcomes of all uniform measurements determine $vv^\\dagger$ uniquely among pure states on the same register. Must they also determine $vv^\\dagger$ uniquely among all density matrices on that register? In other words, can the promise that the unknown state is pure always be removed from uniform certification of a pure target?",
+          "title": "Removing the purity promise in uniform quantum state certification",
+          "value": "Determines whether the same uniform measurement data can single out a pure target among pure inputs while leaving ambiguity among density matrices."
+        },
+        "zh": {
+          "statement": "设 $N$ 为正整数，$v\\in(\\mathbb{C}^2)^{\\otimes N}$ 为单位向量。假设所有一致测量的带标签结果概率，足以在同一寄存器的纯态中唯一确定 $vv^\\dagger$。这些概率是否也足以在该寄存器的所有密度矩阵中唯一确定 $vv^\\dagger$？也就是说，用一致测量认证纯态目标时，能否总是去掉未知态为纯态的承诺？",
+          "title": "一致测量认证量子态时能否去掉纯态承诺",
+          "value": "判定一致测量数据是否可能在纯态中唯一确定目标，却在所有密度矩阵中留下歧义。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Liang Mao",
+          "Yifei Wang",
+          "Yingfei Gu",
+          "Chengshu Li"
+        ],
+        "locator": "arXiv:2508.09259v2, Supplementary Materials, Two Conjectures, Conjecture 2, printed page 2 (PDF page 10). Definition 1 on PDF page 2 fixes the measurement model.",
+        "path": "README.md",
+        "prior_credit": "Liang Mao, Yifei Wang, Yingfei Gu, and Chengshu Li posed Conjecture 2. Trureturing formalized a six-qubit counterexample to unique identification and a finite-copy counterexample at the fidelity cutoffs used in Theorem 1.",
+        "revision": "05c8d93b581da54aed6e82168a0ec61d2c4fcf57",
+        "sha256": "bbc6274f308721c26cd4dfac3073be8113dff8f013545258490aff36e481ce91"
+      },
+      "state": "preparing",
+      "target_digest": "8123a6bc6d52c3e54a2ac10a784141a9dd43fa7759d18ff0bb3e661da4f9542b"
+    }
+  }
 }
