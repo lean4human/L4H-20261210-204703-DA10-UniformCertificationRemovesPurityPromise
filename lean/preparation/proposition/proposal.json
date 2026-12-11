@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ be a positive integer and $v\\in(\\mathbb{C}^2)^{\\otimes N}$ a unit vector.",
+      "id": "register_and_target",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    let Bits := Fin n → Fin 2\n    let State := Matrix Bits Bits ℂ\n    let mass : (Bits → ℂ) → ℝ := fun w =>\n      ∑ b : Bits, Complex.normSq (w b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unknown state $\\rho$ is a positive semidefinite matrix of trace one. A pure state has the form $ww^\\dagger$ for a unit vector $w$.",
+      "id": "state_classes",
+      "lean_fragment": "let projector : (Bits → ℂ) → State := fun w =>\n      Matrix.vecMulVec w (star w)\n    let density : State → Prop := fun ρ =>\n      Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1\n    let pure : State → Prop := fun ρ =>\n      ∃ w : Bits → ℂ, mass w = 1 ∧ ρ = projector w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A uniform measurement applies the same single-qubit unitary $U$ at each site and measures in the computational basis. For $b\\in\\{0,1\\}^N$, the probability of the labelled outcome $b$ is the $b$-th diagonal entry of $U^{\\otimes N}\\rho(U^{\\otimes N})^\\dagger$.",
+      "id": "uniform_measurement_laws",
+      "lean_fragment": "let uniformLawsAgree : State → State → Prop := fun σ ρ =>\n      ∀ U : Matrix (Fin 2) (Fin 2) ℂ, U ∈ Matrix.unitaryGroup (Fin 2) ℂ →\n        let parallel : State := Matrix.of fun b c =>\n          ∏ j : Fin n, U (b j) (c j)\n        ∀ b : Bits,\n          ((parallel * σ * parallelᴴ) b b).re =\n            ((parallel * ρ * parallelᴴ) b b).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the probabilities of all labelled outcomes of all uniform measurements determine $vv^\\dagger$ uniquely among pure states on the same register.",
+      "id": "pure_promise_identification",
+      "lean_fragment": "∀ v : Bits → ℂ, mass v = 1 →\n      (∀ ρ : State, density ρ → pure ρ →\n        uniformLawsAgree (projector v) ρ → ρ = projector v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must they also determine $vv^\\dagger$ uniquely among all density matrices on that register? In other words, can the promise that the unknown state is pure always be removed from uniform certification of a pure target?",
+      "id": "unrestricted_identification",
+      "lean_fragment": "∀ ρ : State, density ρ →\n        uniformLawsAgree (projector v) ρ → ρ = projector v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05c8d93b581da54aed6e82168a0ec61d2c4fcf57",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the removal of the purity promise as an implication from pure-state identification to unrestricted density-matrix identification. The fixed later six-qubit counterexample refutes that implication.",
+      "credit": "Liang Mao, Yifei Wang, Yingfei Gu and Chengshu Li posed supplementary Conjecture 2 in arXiv:2508.09259v2. Trureturing established the later exact disproof in six_qubit_exact and the linked-cutoff disproof in result.",
+      "motivation": "Uniform measurements restrict accessible information through common rotations and labelled computational outcomes. The authors ask whether a purity promise changes the target states that can be identified.",
+      "statement": "Let $N$ be a positive integer and $v\\in(\\mathbb{C}^2)^{\\otimes N}$ a unit vector. Suppose the probabilities of all labelled outcomes of all uniform measurements determine $vv^\\dagger$ uniquely among pure states on the same register. Must they also determine $vv^\\dagger$ uniquely among all density matrices on that register? In other words, can the promise that the unknown state is pure always be removed from uniform certification of a pure target?",
+      "title": "Removing the purity promise in uniform quantum state certification"
+    },
+    "zh": {
+      "contribution": "冻结命题把去掉纯态承诺表述为从纯态唯一性到所有密度矩阵唯一性的蕴涵。固定上游的六量子比特反例否证这一蕴涵。",
+      "credit": "毛亮、王逸飞、顾颖飞、李成疏在 arXiv:2508.09259v2 补充材料猜想 2 提出原题。Trureturing 的 six_qubit_exact 给出后续反例，result 给出配对阈值下的否证。",
+      "motivation": "一致测量通过共同单比特旋转及计算基测量获取受限数据。原作者追问纯态承诺是否改变这类测量可以唯一确定的目标态范围。",
+      "statement": "设 $N$ 为正整数，$v\\in(\\mathbb{C}^2)^{\\otimes N}$ 为单位向量。假设所有一致测量的带标签结果概率，足以在同一寄存器的纯态中唯一确定 $vv^\\dagger$。这些概率是否也足以在该寄存器的所有密度矩阵中唯一确定 $vv^\\dagger$？也就是说，用一致测量认证纯态目标时，能否总是去掉未知态为纯态的承诺？",
+      "title": "一致测量认证量子态时能否去掉纯态承诺"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204703-DA10-UniformCertificationRemovesPurityPromise",
+  "review_scope": {
+    "boundary_cases": "One qubit, zero-probability outcomes, singular densities and arbitrary complex amplitudes are included. Global phases represent identical projectors. The finite-copy context retains the strict acceptance and linked soundness cutoffs and the closed qualitative rejection set.",
+    "correspondence": {
+      "conclusion": "The same measurement laws must determine the target projector among every density matrix of the register. The fixed six-qubit exact identification theorem provides a pure-promise example for which a distinct density matches all labelled laws.",
+      "correspondence": "The qualitative finite-copy guarantee follows from a finite span of uniform effects, compactness of the promised class away from the target, and empirical frequency estimation. In the converse direction equal-law distinct states give equal transcript laws for every finite adaptive randomized protocol. Thus exact identification captures the source’s qualitative certification implication.",
+      "definitions": "Definition 1 on PDF page 2 specifies a common single-qubit rotation followed by computational-basis measurement. The Lean finite matrix model matches every labelled outcome and the usual trace-one positive semidefinite and pure-state definitions.",
+      "hypotheses": "Every positive register size and every unit complex amplitude are considered. The antecedent assumes that every pure density with the same labelled measurement laws as the target equals the target projector.",
+      "reviewer": "site-review-zgkgHimBucW6ncI1aJqSeDZtkVyHcIwhMEk9j9omTmM",
+      "scope": "Conjecture 2 leaves the fidelity cutoff relation unspecified. Theorem 1 and the fixed upstream result give the linked-cutoff variant recorded in the frozen assumptions. Stabilizer-promise Conjecture 1 and the classification question have separate original coordinates.",
+      "source_statement": "arXiv:2508.09259v2, supplementary printed page 2 (PDF page 10), Two Conjectures. “Conjecture 2. If a state can be uniformly certified under the condition that the state is pure, the condition can be removed.”"
+    },
+    "dependencies": "The frozen proposition uses Mathlib standard finite matrix constructions. The cited counterexample is fixed at Trureturing commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, Refutation.lean, six_qubit_exact and target_mass. Admission and proof CI are pending.",
+    "domains": "All positive qubit counts, finite bitstring-indexed complex amplitude spaces, their normalized pure projectors and trace-one positive semidefinite density matrices, and all common single-qubit unitaries.",
+    "nonvacuity": "Each positive-size register has normalized computational-basis vectors and each unit projector belongs to both classes. Some basis targets satisfy uniqueness, and the fixed six-qubit theorem supplies a genuine counterexample with promised identification.",
+    "preparer": "site-publication-05c8d93b581da54aed6e82168a0ec61d2c4fcf57",
+    "reviewer": "site-review-zgkgHimBucW6ncI1aJqSeDZtkVyHcIwhMEk9j9omTmM",
+    "source_sha256": "bbc6274f308721c26cd4dfac3073be8113dff8f013545258490aff36e481ce91",
+    "target_digest": "8123a6bc6d52c3e54a2ac10a784141a9dd43fa7759d18ff0bb3e661da4f9542b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Liang Mao",
+      "Yifei Wang",
+      "Yingfei Gu",
+      "Chengshu Li"
+    ],
+    "locator": "arXiv:2508.09259v2, Supplementary Materials, Two Conjectures, Conjecture 2, printed page 2 (PDF page 10). Definition 1 on PDF page 2 fixes the measurement model.",
+    "path": "README.md",
+    "prior_credit": "Liang Mao, Yifei Wang, Yingfei Gu, and Chengshu Li posed Conjecture 2. Trureturing formalized a six-qubit counterexample to unique identification and a finite-copy counterexample at the fidelity cutoffs used in Theorem 1.",
+    "revision": "05c8d93b581da54aed6e82168a0ec61d2c4fcf57",
+    "sha256": "bbc6274f308721c26cd4dfac3073be8113dff8f013545258490aff36e481ce91"
+  },
+  "source_digest": "bbc6274f308721c26cd4dfac3073be8113dff8f013545258490aff36e481ce91",
+  "sources": {
+    "README.md": {
+      "sha256": "bbc6274f308721c26cd4dfac3073be8113dff8f013545258490aff36e481ce91"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix BigOperators\nopen scoped Matrix ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let Bits := Fin n → Fin 2\n    let State := Matrix Bits Bits ℂ\n    let mass : (Bits → ℂ) → ℝ := fun w =>\n      ∑ b : Bits, Complex.normSq (w b)\n    let projector : (Bits → ℂ) → State := fun w =>\n      Matrix.vecMulVec w (star w)\n    let density : State → Prop := fun ρ =>\n      Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1\n    let pure : State → Prop := fun ρ =>\n      ∃ w : Bits → ℂ, mass w = 1 ∧ ρ = projector w\n    let uniformLawsAgree : State → State → Prop := fun σ ρ =>\n      ∀ U : Matrix (Fin 2) (Fin 2) ℂ, U ∈ Matrix.unitaryGroup (Fin 2) ℂ →\n        let parallel : State := Matrix.of fun b c =>\n          ∏ j : Fin n, U (b j) (c j)\n        ∀ b : Bits,\n          ((parallel * σ * parallelᴴ) b b).re =\n            ((parallel * ρ * parallelᴴ) b b).re\n    ∀ v : Bits → ℂ, mass v = 1 →\n      (∀ ρ : State, density ρ → pure ρ →\n        uniformLawsAgree (projector v) ρ → ρ = projector v) →\n      ∀ ρ : State, density ρ →\n        uniformLawsAgree (projector v) ρ → ρ = projector v\n",
+    "state": "preparing",
+    "target_digest": "8123a6bc6d52c3e54a2ac10a784141a9dd43fa7759d18ff0bb3e661da4f9542b"
+  },
+  "target_id": "proposition"
+}

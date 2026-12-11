@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-qubit register is included. The positive integer hypothesis expressly excludes the empty register.",
+      "clause": "register_and_target",
+      "conclusion": "At this arbitrary register size and normalized target, the subsequent implication asks for identification of the associated rank-one projector.",
+      "definitions": "A function on bitstrings gives the coordinates of the tensor-product Hilbert space. The sum of complex squared moduli gives its squared norm.",
+      "dependencies": "Mathlib finite functions, natural number order, matrices over the complex numbers and Complex.normSq implement these coordinates.",
+      "hypotheses": "The positive size condition and mass v = 1 are exactly the positive register and unit-vector conditions of the frozen statement.",
+      "nonvacuity": "For any positive register size a computational-basis vector of amplitude one at a single bitstring and zero elsewhere has mass one.",
+      "quantifiers": "Every positive natural register size and every normalized complex amplitude on that register are universally quantified.",
+      "scope_and_credit": "Supplementary Conjecture 2 of Mao, Wang, Gu and Li concerns general pure targets and imposes no stabilizer or graph-state restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient positive semidefinite matrices are admissible. Global phases of pure amplitudes correspond to identical projectors.",
+      "clause": "state_classes",
+      "conclusion": "The predicates define the two classes whose compatible matrices are compared to the same pure target projector.",
+      "definitions": "The outer product w times its conjugate transpose is vecMulVec w (star w). Positive semidefiniteness and trace one define a density.",
+      "dependencies": "Mathlib standard matrix positivity, trace, outer product and entrywise complex conjugation supply the definitions.",
+      "hypotheses": "Both comparison classes require physical density matrices. The promised class additionally requires representation by a normalized rank-one projector.",
+      "nonvacuity": "The normalized target projector itself is positive semidefinite with trace one, so both comparison classes contain the target.",
+      "quantifiers": "The density and purity predicates apply to arbitrary matrices, with a normalized amplitude existentially quantified inside purity.",
+      "scope_and_credit": "These classes express the purity condition of the authors’ conjecture and the full density-matrix setting of their certification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity and Hadamard belong to the setting class. Outcomes of zero probability and all individual labels are retained.",
+      "clause": "uniform_measurement_laws",
+      "conclusion": "The predicate asserts equality of the complete labelled uniform law for all settings and all outcomes of the same register.",
+      "definitions": "The product of per-site U entries constructs its tensor power. Conjugating a density gives real diagonal entries equal to Born probabilities.",
+      "dependencies": "The matrix unitary group, matrix multiplication, conjugate transpose, finite products and complex real part implement Definition 1.",
+      "hypotheses": "Unitarity is required by group membership. Both state matrices in the comparison are physical densities owing to the surrounding conditions.",
+      "nonvacuity": "The identity is a permitted unitary and any physical density agrees with itself in every permitted setting and outcome.",
+      "quantifiers": "Every common two-by-two unitary and every labelled bitstring outcome is quantified in the comparison of two states.",
+      "scope_and_credit": "The measurement model comes from Definition 1 of the Mao, Wang, Gu and Li paper on PDF page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A global phase on an amplitude gives the same pure projector. The comparison includes the target itself and every other pure density.",
+      "clause": "pure_promise_identification",
+      "conclusion": "Every compatible promised input equals the target projector, giving the unique pure-state identification assumed by the question.",
+      "definitions": "Purity is the existence of a unit amplitude with that density as outer product. Identification is equality of density matrices.",
+      "dependencies": "This clause uses the local density, pure, projector and uniformLawsAgree definitions whose correspondence has been established above.",
+      "hypotheses": "The premise tests trace-one positive semidefinite pure inputs with identical labelled outcome laws at every common unitary.",
+      "nonvacuity": "A computational-basis vector gives a deterministic computational outcome, which identifies its density among all densities, so the premise can hold.",
+      "quantifiers": "For every normalized target amplitude the antecedent compares every pure density with complete uniform law agreeing with the target.",
+      "scope_and_credit": "The pure-input identification is the antecedent of Conjecture 2. The fixed theorem six_qubit_exact establishes this premise for its target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Full-rank and singular densities are both allowed and each outcome is still compared on the same register with the same measurement family.",
+      "clause": "unrestricted_identification",
+      "conclusion": "The conclusion claims every such compatible unrestricted density equals the pure target projector. A distinct mixed competitor defeats this implication.",
+      "definitions": "Trace-one positive semidefinite matrices of every rank form the unrestricted class. The same uniformLawsAgree predicate compares full probability laws.",
+      "dependencies": "The clause depends on the frozen local predicates and Mathlib, with no graph-state premise, auxiliary conjecture or prescribed sample count.",
+      "hypotheses": "The earlier pure-promise uniqueness assertion is assumed, and each tested unrestricted input must be a density with matching uniform laws.",
+      "nonvacuity": "The target is valid in the unrestricted class, and the fixed six-qubit theorem supplies a distinct compatible density, giving a genuine counterexample.",
+      "quantifiers": "The consequence compares every density of the same register, under the outer quantifiers over all positive n and normalized v.",
+      "scope_and_credit": "This is the removal direction of supplementary Conjecture 2. Trureturing’s fixed six_qubit_exact and target_mass provide the later disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "198ac0c94330239c9270b9022d79a814685ba316da9b2fe08da5ea1e3be230bd",
+  "repository": "lean4human/L4H-20261210-204703-DA10-UniformCertificationRemovesPurityPromise",
+  "reviewer_operation": "site-review-zgkgHimBucW6ncI1aJqSeDZtkVyHcIwhMEk9j9omTmM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original conjecture is explicitly numbered 2 in the supplementary Two Conjectures section of arXiv:2508.09259v2. Definition 1 fixes a common parallel single-qubit rotation and computational basis measurement, and the certification discussion specifies fidelity to a pure target. The frozen statement and Lean definitions cover all positive register sizes, normalized complex target amplitudes, positive semidefinite trace-one densities, the pure-input promise, equality for every common setting and labelled outcome, and the implication to unrestricted uniqueness. For either compact comparison class, a finite spanning family of effect coordinates and compactness give positive separation from the target for the closed set below any positive rejection fidelity cutoff. With a tight enough acceptance neighborhood empirical estimates yield finite-copy certification. Conversely a distinct input with the same law forces the same distribution for every finite adaptive randomized transcript, contradicting separated acceptance and rejection guarantees. The linked cutoffs from Theorem 1 are faithfully recorded as the separate operational formulation covered by the fixed upstream result. The source’s two-pure-state indistinguishability example has a failed pure uniqueness premise and does not resolve the conjecture. The authors’ original conjecture credit and Trureturing’s subsequent disproof are both preserved in the actual saved references. Conjecture 1 and classification of uniformly certifiable states have independent source coordinates.",
+  "source_digest": "bbc6274f308721c26cd4dfac3073be8113dff8f013545258490aff36e481ce91",
+  "target_id": "proposition"
+}

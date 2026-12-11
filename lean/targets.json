@@ -24,6 +24,30 @@
           "value": "判定一致测量数据是否可能在纯态中唯一确定目标，却在所有密度矩阵中留下歧义。"
         }
       },
+      "review": {
+        "boundary_cases": "One qubit, zero-probability outcomes, singular densities and arbitrary complex amplitudes are included. Global phases represent identical projectors. The finite-copy context retains the strict acceptance and linked soundness cutoffs and the closed qualitative rejection set.",
+        "correspondence": {
+          "conclusion": "The same measurement laws must determine the target projector among every density matrix of the register. The fixed six-qubit exact identification theorem provides a pure-promise example for which a distinct density matches all labelled laws.",
+          "correspondence": "The qualitative finite-copy guarantee follows from a finite span of uniform effects, compactness of the promised class away from the target, and empirical frequency estimation. In the converse direction equal-law distinct states give equal transcript laws for every finite adaptive randomized protocol. Thus exact identification captures the source’s qualitative certification implication.",
+          "definitions": "Definition 1 on PDF page 2 specifies a common single-qubit rotation followed by computational-basis measurement. The Lean finite matrix model matches every labelled outcome and the usual trace-one positive semidefinite and pure-state definitions.",
+          "hypotheses": "Every positive register size and every unit complex amplitude are considered. The antecedent assumes that every pure density with the same labelled measurement laws as the target equals the target projector.",
+          "reviewer": "site-review-zgkgHimBucW6ncI1aJqSeDZtkVyHcIwhMEk9j9omTmM",
+          "scope": "Conjecture 2 leaves the fidelity cutoff relation unspecified. Theorem 1 and the fixed upstream result give the linked-cutoff variant recorded in the frozen assumptions. Stabilizer-promise Conjecture 1 and the classification question have separate original coordinates.",
+          "source_statement": "arXiv:2508.09259v2, supplementary printed page 2 (PDF page 10), Two Conjectures. “Conjecture 2. If a state can be uniformly certified under the condition that the state is pure, the condition can be removed.”"
+        },
+        "dependencies": "The frozen proposition uses Mathlib standard finite matrix constructions. The cited counterexample is fixed at Trureturing commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, Refutation.lean, six_qubit_exact and target_mass. Admission and proof CI are pending.",
+        "domains": "All positive qubit counts, finite bitstring-indexed complex amplitude spaces, their normalized pure projectors and trace-one positive semidefinite density matrices, and all common single-qubit unitaries.",
+        "evidence": {
+          "audit_sha256": "ecd09e059c3a13bf06f895bfe9f3ae68c7f360d6a526f138c77043ae3e134dfc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "198ac0c94330239c9270b9022d79a814685ba316da9b2fe08da5ea1e3be230bd"
+        },
+        "nonvacuity": "Each positive-size register has normalized computational-basis vectors and each unit projector belongs to both classes. Some basis targets satisfy uniqueness, and the fixed six-qubit theorem supplies a genuine counterexample with promised identification.",
+        "preparer": "site-publication-05c8d93b581da54aed6e82168a0ec61d2c4fcf57",
+        "reviewer": "site-review-zgkgHimBucW6ncI1aJqSeDZtkVyHcIwhMEk9j9omTmM",
+        "source_sha256": "bbc6274f308721c26cd4dfac3073be8113dff8f013545258490aff36e481ce91",
+        "target_digest": "8123a6bc6d52c3e54a2ac10a784141a9dd43fa7759d18ff0bb3e661da4f9542b"
+      },
       "source": {
         "authors": [
           "Liang Mao",
@@ -37,7 +61,7 @@
         "revision": "05c8d93b581da54aed6e82168a0ec61d2c4fcf57",
         "sha256": "bbc6274f308721c26cd4dfac3073be8113dff8f013545258490aff36e481ce91"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8123a6bc6d52c3e54a2ac10a784141a9dd43fa7759d18ff0bb3e661da4f9542b"
     }
   }
